@@ -5,8 +5,8 @@ edition = "2024"
 rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
-repository = "https://github.com/quinnjr/armature-discovery"
-homepage = "https://quinnjr.github.io/armature"
+repository = "https://github.com/armature-framework/armature-discovery"
+homepage = "https://armature-framework.github.io/armature"
 description = "Service discovery for Armature microservices"
 keywords = ["discovery", "microservices", "consul", "etcd"]
 categories = ["web-programming", "network-programming"]
@@ -26,5 +26,7 @@ rand = "0.10"
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 tokio-test = "0.4"
-armature-testkit = { path = "../armature-testkit" }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop" }
 
